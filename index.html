@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى بنين ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #5a3e2b;
+    overflow: hidden;
+    font-family: 'Tahoma', sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 { font-size: 38px; }
+
+p {
+    font-size: 21px;
+    line-height: 2.2;
+    white-space: pre-line;
+    display: none;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    background: #d2a679;
+    color: #5a3e2b;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #d2a679;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: #d2a679;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes float {
+    0% { bottom: -10%; opacity: 1; transform: translateX(0) rotate(45deg); }
+    100% { bottom: 110%; opacity: 0; transform: translateX(100px) rotate(45deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>إلى بنين… من عمر 🤎</h1>
+    <button onclick="showMessage()">اضغطي هنا يا بنين</button>
+
+    <p id="loveText">
+بنين يا حلمًا سكن وجداني  
+يا دفءَ قلبي ونبضَ أشجاني  
+
+يا بسمةً تشرقُ في أيامي  
+وتضيءُ دربي وسطَ أحزاني  
+
+بينَ العراقِ وبينَ موطني  
+بحرُ المسافاتِ وعنواني  
+
+لكن حبَّك في داخلي وطنٌ  
+أحيا به رغمَ حرماني  
+
+إن قالوا لي: من هي الدنيا؟  
+قلتُ: بنين… وكلُّ كياني  
+
+أحببتُ عينيكِ بلا سببٍ  
+إلا لأنكِ أنتِ أماني  
+
+وأقسمُ لو كان العمرُ يُهدى  
+لجعلتُ عمري لكِ قرباني  
+
+وباللهجة العراقية حتى أقربلك أكثر 🤎  
+"تدرين شكد أحبج؟ أحبج كثر ما يدك قلبي كل ما ينذكر اسمج،  
+وأريد أبقى يمج طول العمر وما أريد غيرج بدنيتي."  
+
+أنا عمر…  
+أحبكِ حبًا لا ينتهي  
+حبًا أكبرَ من عنواني 🤎  
+
+ستبقين عيدي كلَّ العمر  
+وستبقين أجملَ أعيادي ❤️
+    </p>
+</div>
+
+<!-- الموسيقى -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b1c1a8a7.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showMessage() {
+    document.getElementById("loveText").style.display = "block";
+    document.querySelector("button").style.display = "none";
+    document.getElementById("bgMusic").play();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+  </html>
